@@ -30,7 +30,8 @@ cualquier botón. También sirven los de Xbox, y un volante USB después de conf
 ## Qué trae
 
 - **Conducción:** física calculada mil veces por segundo, con gomas, frenos y motor que se calientan, combustible y daños.
-- **Ayudas:** cada una se apaga por separado, para ir de fácil a simulador.
+- **Manejo:** Ágil, que agarra y dobla más, o Realista, con el agarre de un auto de verdad. Se cambia en Ajustes.
+- **Ayudas:** cada una se apaga por separado.
 - **Ajuste del auto:** gomas, presión, altura, suspensión, frenos, caja, diferenciales y mapa de motor.
 - **Tramos:** seis propios, cuatro horas del día y tres climas, más un editor para dibujar y compartir los tuyos.
 - **Modos:** contrarreloj con fantasma, dos rallies con asistencia, y una escuela de seis lecciones.

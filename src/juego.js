@@ -29,7 +29,7 @@ export function crearJuego({ $, renderer, ajustes, entrada, hud, sonido, marcas,
   j.reducido = reducido;
   j.poner = (e) => { j.estado = e; document.body.dataset.estado = e; };
   const jugando = () => j.estado === 'jugando';
-  j.clave = (e = j.eleccion) => claveMarca(e.def.id, e.clima, e.hora, conAyudas(ajustes));
+  j.clave = (e = j.eleccion) => claveMarca(e.def.id, e.clima, e.hora, conAyudas(ajustes), ajustes.manejo);
 
   // --- Cargar un tramo. Entre pasos se deja dibujar la pantalla de espera.
   j.cargar = async (eleccion, { reglaje, estado = 'menu', heredar = null } = {}) => {
@@ -66,7 +66,7 @@ export function crearJuego({ $, renderer, ajustes, entrada, hud, sonido, marcas,
 
   function terminar() {
     const { carrera, stats, auto, modo } = s, e = j.eleccion, tiempo = carrera.tiempo; bloqueo = performance.now() + 900; entrada.soltar(); sonido.pitido(990, 0.5); vibrar(false);
-    const grabacion = { paso: s.grabador.grabacion.paso, n: s.grabador.grabacion.n, datos: s.grabador.grabacion.datos.slice() }, base = referencia(e.def.id, e.clima, s.pista.n), previo = s.fantasma, anterior = j.rally ? null : marcas.record(j.clave());
+    const grabacion = { paso: s.grabador.grabacion.paso, n: s.grabador.grabacion.n, datos: s.grabador.grabacion.datos.slice() }, base = referencia(e.def.id, e.clima, s.pista.n, ajustes.manejo), previo = s.fantasma, anterior = j.rally ? null : marcas.record(j.clave());
     const med = e.def.propio ? null : medalla(tiempo, base), puesto = j.rally ? 0 : marcas.agregar(j.clave(), { tiempo, parciales: [...carrera.parciales], nombre: ajustes.piloto, fecha: new Date().toISOString().slice(0, 10) }, carrera.pena ? null : grabacion);
     const nuevos = logros.evento({ tipo: 'meta', tramo: e.def.id, tiempo, medalla: med, golpes: stats.golpes, fuera: stats.fuera, ayudas: conAyudas(ajustes), manual: !ajustes.automatico, clima: e.clima, hora: e.hora, maxima: stats.maxima, vuelo: stats.vuelo, metros: stats.metros, pinchadas: auto.ruedas.filter((r) => r.pinchada).length, propio: !!e.def.propio });
     j.ultima = { tiempo, pena: carrera.pena, parciales: [...carrera.parciales], anterior, puesto, medalla: med, base, grabacion, previo, stats: { ...stats }, nuevos }; void modo;

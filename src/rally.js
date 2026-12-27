@@ -4,7 +4,8 @@ import { azar } from './util.js';
 // Tiempo del piloto automatico en cada tramo seco, con el auto normal. De aqui salen las medallas y los rivales.
 export const REFERENCIA = { quebrada: 120.8, costanera: 101.9, canelo: 136.3, nevada: 159, salar: 237.8, mixto: 125.7 };
 const POR_CLIMA = { seco: 1, lluvia: 1.12, niebla: 1.04 };
-export const referencia = (tramo, clima = 'seco', largo = 0) => (REFERENCIA[tramo] ?? largo / 21.5) * (POR_CLIMA[clima] ?? 1);
+const AGIL = 0.9; // con el manejo agil el mismo piloto demora menos
+export const referencia = (tramo, clima = 'seco', largo = 0, manejo = 'real') => (REFERENCIA[tramo] ?? largo / 21.5) * (POR_CLIMA[clima] ?? 1) * (manejo === 'agil' ? AGIL : 1);
 export const MEDALLAS = { oro: 0.93, plata: 1.02, bronce: 1.18 };
 export function medalla(tiempo, base) { for (const [k, f] of Object.entries(MEDALLAS)) if (tiempo <= base * f) return k; return null; }
 
@@ -34,10 +35,10 @@ export function repararPieza(auto, k) {
   if (k === 'suspension') D.suspension.fill(0); else if (k === 'neumaticos') for (const r of auto.ruedas) Object.assign(r, { desgaste: 0, pinchada: false, presion: auto.ficha.neumatico.presion, temp: 60 }); else D[k] = 0;
 }
 
-export function crearRally(clave, { clima = 'seco', semilla = 1, nivel = 1 } = {}) {
+export function crearRally(clave, { clima = 'seco', semilla = 1, nivel = 1, manejo = 'real' } = {}) {
   const etapas = RALLIES[clave].etapas, r = azar(semilla * 97 + 5);
   // Los rivales rinden distinto en cada etapa, pero siempre cerca de su nivel.
-  const rivales = RIVALES.map(([nombre, f]) => ({ nombre, tiempos: etapas.map((e) => referencia(e, clima) * (f * nivel + (r() - 0.5) * 0.045)) }));
+  const rivales = RIVALES.map(([nombre, f]) => ({ nombre, tiempos: etapas.map((e) => referencia(e, clima, 0, manejo) * (f * nivel + (r() - 0.5) * 0.045)) }));
   const x = {
     clave, clima, etapas, actual: 0, tiempos: [], multas: 0, terminado: false,
     anotar(tiempo) { x.tiempos.push(tiempo); x.actual++; x.terminado = x.actual >= etapas.length; },

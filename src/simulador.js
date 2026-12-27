@@ -41,7 +41,7 @@ export function crearSimulador(suelo, ficha = FICHA, paso = PASO) {
     ficha: F, ruedas, centroEjes: (a1 - b1) / 2, px: 0, py: 0, pz: 0, vx: 0, vy: 0, vz: 0,
     q: [0, 0, 0, 1], wx: 0, wy: 0, wz: 0, // velocidad angular en ejes del auto
     motor: { w: M.ralenti / RPM, rpm: M.ralenti, turbo: 0, par: 0, cortado: false, acoplado: false },
-    marcha: 1, cambio: 0, embrague: 0, masa: F.masa, combustible: F.combustible, tempMotor: 85, tempFreno: [120, 120], ambiente: 18,
+    marcha: 1, cambio: 0, embrague: 0, masa: F.masa, combustible: F.combustible, tempMotor: 85, tempFreno: [120, 120], ambiente: 18, adherencia: 1, // adherencia: 1 = real; mas, en el manejo agil
     danios: true, calado: false, embragueManual: false, golpes: [],
     danio: { direccion: 0, suspension: [0, 0, 0, 0], radiador: 0, motor: 0, caja: 0, carroceria: 0 },
     // Datos derivados que usa el resto del juego
@@ -173,7 +173,7 @@ export function crearSimulador(suelo, ficha = FICHA, paso = PASO) {
         // Estado de la goma: temperatura, desgaste, presion y compuesto
         const optima = 1.9 + 0.35 * sup.forma, estado = goma.mu * (1 - 0.1 * (1 - suave(goma.minimo - 30, goma.minimo, r.temp))) * (1 - 0.18 * suave(goma.maximo, goma.maximo + 45, r.temp))
           * (1 - 0.28 * r.desgaste * r.desgaste) * (r.pinchada ? 0.6 : 1 - 0.18 * (r.presion - optima) ** 2);
-        const mu = sup.mu * estado * (1 - N.sensCarga * limitar(carga / cargaRef - 1, -1, 2.5)); r.mu = mu;
+        const mu = s.adherencia * sup.mu * estado * (1 - N.sensCarga * limitar(carga / cargaRef - 1, -1, 2.5)); r.mu = mu;
         const suelta = Math.tanh(1.6 * rho) * (1 + N.arado * suave(1, 4, rho));
         const curva = sup.forma > 0 ? suelta + (Math.sin(ASF_C * Math.atan(ASF_B * rho)) - suelta) * sup.forma : suelta;
         let fl = 0, ft = 0;

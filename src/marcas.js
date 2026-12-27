@@ -4,7 +4,7 @@ import { desempacar, empacar } from './grabacion.js';
 const validaTabla = (l) => (Array.isArray(l) ? l.filter((m) => m?.tiempo > 0 && m.tiempo < 36000 && Array.isArray(m.parciales) && m.parciales.every(Number.isFinite))
   .map((m) => ({ tiempo: m.tiempo, parciales: m.parciales, nombre: String(m.nombre ?? '').slice(0, 16), fecha: String(m.fecha ?? '').slice(0, 10) })).sort((a, b) => a.tiempo - b.tiempo).slice(0, 10) : undefined);
 
-export const claveMarca = (tramo, clima, hora, ayudas) => `${tramo}.${clima}${hora === 'noche' ? '.noche' : ''}.${ayudas ? 'ayudas' : 'libre'}`;
+export const claveMarca = (tramo, clima, hora, ayudas, manejo = 'real') => `${tramo}.${clima}${hora === 'noche' ? '.noche' : ''}.${ayudas ? 'ayudas' : 'libre'}${manejo === 'agil' ? '.agil' : ''}`;
 
 export function crearMarcas(almacen) {
   const m = {

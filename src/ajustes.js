@@ -9,7 +9,7 @@ export const ACCIONES = Object.keys(TECLAS);
 const lista = (d, ...o) => ({ d, o }), rango = (d, min, max, paso) => ({ d, min, max, paso });
 export const DEF = {
   idioma: lista('auto', 'auto', 'es', 'en'), unidades: lista('km/h', 'km/h', 'mph'), piloto: { d: '', texto: 16 }, dorsal: rango(7, 1, 99, 1), color: lista('azul', 'azul', 'rojo', 'verde', 'blanco', 'negro', 'naranja'),
-  frenos: true, traccion: true, volante: true, largada: false, automatico: true, embrague: false, danios: true,
+  manejo: lista('agil', 'agil', 'real'), frenos: true, traccion: true, volante: true, largada: false, automatico: true, embrague: false, danios: true,
   sensibilidad: rango(1, 0.5, 1.5, 0.1), zona: rango(0.1, 0, 0.3, 0.02), vibracion: rango(1, 0, 1, 0.1),
   camara: lista('lejos', 'lejos', 'cerca', 'capo', 'cabina'), campo: rango(0, -15, 15, 5), sacudida: true, movimiento: lista('auto', 'auto', 'normal', 'reducido'),
   calidad: lista('media', 'baja', 'media', 'alta'), automatica: true, cuadros: lista('libre', 'libre', '60', '30'), mostrarCuadros: false,

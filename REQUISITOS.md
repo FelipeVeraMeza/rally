@@ -115,18 +115,18 @@ Lo que falta comprobar o depende de otros está en [Fuera de alcance](#fuera-de-
 | RF-068 | Con ayudas, una persona con teclado o mando se mantiene en el camino en los seis tramos, sin trompos | H04, H05 |
 | RF-069 | La caja automática sube al acelerar y baja al frenar; en manual no cambia sola | S34, S36 |
 | RF-070 | En automático, mantener el freno detenido pone reversa, y acelerar vuelve a primera | S35 |
-| RF-071 | La sensibilidad del volante se puede ajustar | A43 |
-| RF-072 | En la largada se puede acelerar el motor sin que el auto se mueva, y al partir sale derecho | S37, H01 |
+| RF-071 | Se elige entre manejo ágil, que agarra y dobla más, y realista, con el agarre de un auto de verdad | H08 |
+| RF-072 | La sensibilidad del volante y la zona muerta de la palanca se pueden ajustar | A43, M18 |
+| RF-073 | En la largada se puede acelerar el motor sin que el auto se mueva, y al partir sale derecho | S37, H01 |
 
 ### Teclado, mando y volante
 
 | Código | Requerimiento | Pruebas |
 | --- | --- | --- |
-| RF-073 | El teclado acelera, dobla y frena, y un toque corto no descontrola el auto | N03, H02, H03 |
-| RF-074 | Reconoce los mandos de PS5, PS4 y Xbox | M01 |
-| RF-075 | Los gatillos del mando aceleran y frenan de forma gradual | M02, M11 |
-| RF-076 | La palanca izquierda dobla de forma gradual y no se mueve sola | M03, M11 |
-| RF-077 | La zona muerta de la palanca se puede ajustar | M18 |
+| RF-074 | El teclado acelera, dobla y frena, y un toque corto no descontrola el auto | N03, H02, H03 |
+| RF-075 | Reconoce los mandos de PS5, PS4 y Xbox | M01 |
+| RF-076 | Los gatillos del mando aceleran y frenan de forma gradual | M02, M11 |
+| RF-077 | La palanca izquierda dobla de forma gradual y no se mueve sola | M03, M11 |
 | RF-078 | El mando tiene freno de mano en la equis, y uno gradual en la palanca derecha | M05, M17, A41 |
 | RF-079 | El mando vibra más al derrapar, fuerte al chocar y nada en reposo | M09, N61 |
 | RF-080 | Teclado y mando funcionan a la vez | M07 |
@@ -171,7 +171,7 @@ Lo que falta comprobar o depende de otros está en [Fuera de alcance](#fuera-de-
 | RF-109 | Avisa cuando se maneja en sentido contrario | L13 |
 | RF-110 | Entrega medallas según el tiempo, y el oro de cada tramo se puede conseguir | L23, L36, N31 |
 | RF-111 | Guarda los diez mejores tiempos, y el récord solo cambia si se mejora | L25, C10, N36 |
-| RF-112 | Separa los tiempos con y sin ayudas, con lluvia y de noche | L26 |
+| RF-112 | Separa los tiempos por tipo de manejo, ayudas, lluvia y noche | L26 |
 | RF-113 | En pausa, el reloj se detiene | N04 |
 | RF-114 | Una carrera nueva parte con el auto y el camino como nuevos | L15, N14, N15 |
 | RF-115 | Se corre contra el fantasma del récord, con la diferencia en pantalla | L03, N32 |

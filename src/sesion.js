@@ -4,7 +4,7 @@ import { crearCopiloto } from './copiloto.js';
 import { crearDecorado, crearObstaculos } from './decorado.js';
 import { crearFicha } from './ficha.js';
 import { crearGrabador, tiempoEn } from './grabacion.js';
-import { crearConductor, OPCIONES } from './mandos.js';
+import { crearConductor, MANEJO, OPCIONES } from './mandos.js';
 import { crearPista, ponerEn, situar } from './pista.js';
 import { pilotar } from './piloto.js';
 import { crearSimulador } from './simulador.js';
@@ -55,6 +55,7 @@ export function crearSesion(def, { reglaje = null, ambiente = { lluvia: 0, tempe
   s.avanzar = (dt, orden, op, { automatico = false, anticipo = 1 } = {}) => {
     s.eventos.length = 0; if (!(dt > 0)) return s.eventos;
     const { auto, carrera, conductor } = s, jugando = s.enCarrera() && !automatico, cuenta = carrera.estado === 'cuenta', k0 = Math.ceil(carrera.cuenta);
+    auto.adherencia = (MANEJO[op?.manejo] ?? MANEJO.real).adherencia;
     conductor.conducir(jugando ? orden : pilotar(auto, pista, s.enCarrera() ? 1 : 0.85), jugando ? op : OPCIONES, dt, obstaculos.cerca(auto.x, auto.z), cuenta);
     situar(auto, pista, dt);
     if (auto.golpe > 2) avisar('golpe', { fuerza: auto.golpe }); if (auto.caida > 1.6) avisar('caida', { fuerza: auto.caida });
