@@ -1,0 +1,10 @@
+{
+  "name": "rally",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node servidor.mjs --abrir",
+    "test": "node --test pruebas/simulador.test.js pruebas/juego.test.js pruebas/mando.test.js pruebas/documento.test.js"
+  }
+}

@@ -1,0 +1,53 @@
+// Usa mandos simulados con los identificadores que entrega el navegador para cada modelo.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { crearEntrada, leerMando, NOMBRES, tipoDeMando } from '../src/entrada.js';
+import { crearVibracion } from '../src/vibracion.js';
+import { crearSimulador } from '../src/simulador.js';
+import { crearConductor, OPCIONES } from '../src/mandos.js';
+
+const PS5 = 'DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6)', PS4 = 'Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 09cc)', XBOX = 'Xbox 360 Controller (XInput STANDARD GAMEPAD)';
+const crear = (id = PS5, mapping = 'standard') => ({ id, mapping, connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) });
+const pulsar = (g, i, v = 1) => { g.buttons[i] = { pressed: v > 0.1, value: v }; };
+function montar(g, maneja = () => true) {
+  const ventana = new EventTarget(), acciones = [], avisos = [], caja = { g };
+  const e = crearEntrada({ manejando: maneja, accion: (a) => acciones.push(a), conexion: (...a) => avisos.push(a), ventana, mandos: () => [null, caja.g] });
+  const tecla = (tipo, code) => ventana.dispatchEvent(Object.assign(new Event(tipo, { cancelable: true }), { code }));
+  return { e, acciones, avisos, caja, tecla };
+}
+const suelo = { altura: () => 0, superficie: (x, z, i, o) => { o.mu = 0.75; o.rodadura = 0.025; o.relieve = 0; } };
+
+test('M01 reconoce los mandos de PS5, PS4 y Xbox', () => {
+  assert.equal(tipoDeMando(PS5), 'ps5'); assert.equal(tipoDeMando(PS4), 'ps4'); assert.equal(tipoDeMando('054c-05c4-Wireless Controller'), 'ps4'); assert.equal(tipoDeMando('DualSense Edge (Vendor: 054c Product: 0df2)'), 'ps5'); assert.equal(tipoDeMando(XBOX), 'xbox');
+});
+test('M02 los gatillos aceleran y frenan de forma gradual', () => {
+  const g = crear(); pulsar(g, 7, 0.5); pulsar(g, 6, 0.25); const r = leerMando(g); assert.ok(Math.abs(r.gas - 0.5) < 0.02 && Math.abs(r.freno - 0.234) < 0.02); pulsar(g, 7, 1); assert.equal(leerMando(g).gas, 1); pulsar(g, 7, 0.02); assert.equal(leerMando(g).gas, 0);
+});
+test('M03 la palanca dobla de forma gradual y no se mueve sola', () => {
+  const g = crear(), en = (x) => { g.axes[0] = x; return leerMando(g).giro; }; assert.equal(en(0.08), 0); assert.equal(en(-0.08), 0); assert.ok(en(0.5) > 0.2 && en(0.5) < 0.5); assert.equal(en(1), 1); assert.equal(en(-1), -1);
+});
+test('M04 cada boton actua una sola vez mientras se mantiene apretado', () => {
+  const m = montar(crear()); m.e.sondear(); for (const i of [5, 4, 3, 2, 8, 9]) { pulsar(m.caja.g, i); m.e.sondear(); m.e.sondear(); pulsar(m.caja.g, i, 0); m.e.sondear(); } assert.deepEqual(m.acciones, ['subir', 'bajar', 'reaparecer', 'camara', 'telemetria', 'pausa']);
+});
+test('M05 la equis es freno de mano al manejar', () => { const m = montar(crear()); assert.equal(m.e.leer().mano, false); pulsar(m.caja.g, 0); assert.equal(m.e.leer().mano, true); });
+test('M06 el mando se sigue leyendo aunque no se este manejando', () => { const m = montar(crear(), () => false); m.e.sondear(); pulsar(m.caja.g, 9); m.e.sondear(); pulsar(m.caja.g, 13); m.e.sondear(); assert.deepEqual(m.acciones, ['pausa', 'abajo']); });
+test('M07 teclado y mando funcionan a la vez', () => {
+  const m = montar(crear()); m.e.sondear(); m.tecla('keydown', 'ArrowUp'); m.caja.g.axes[0] = -1; const r = m.e.leer(); assert.equal(r.gas, 1); assert.equal(r.giro, -1); m.tecla('keyup', 'ArrowUp'); assert.equal(m.e.leer().gas, 0);
+});
+test('M08 avisa al conectar y desconectar, y no deja el acelerador pegado', () => {
+  const m = montar(crear()); pulsar(m.caja.g, 7); m.e.sondear(); assert.equal(m.avisos[0][0], true); assert.equal(m.e.leer().gas, 1); m.caja.g = null; m.e.sondear(); assert.deepEqual(m.avisos[1], [false, 'Mando de PS5', true]); assert.equal(m.e.leer().gas, 0); assert.equal(m.e.tipo(), 'teclado');
+});
+test('M09 vibra mas al derrapar y fuerte al chocar, y nada en reposo', () => {
+  const a = crearSimulador(suelo), c = crearConductor(a), v = crearVibracion(), ir = (s, e) => { let r; for (let i = 0; i < s * 60; i++) { c.conducir({ gas: 0, freno: 0, giro: 0, mano: false, ...e }, OPCIONES, 1 / 60); r = v(a, 1 / 60); } return r; };
+  const quieto = ir(1, {}); assert.ok(quieto.fuerte + quieto.debil < 0.01); ir(4, { gas: 1 }); const recto = ir(0.3, { gas: 0.2 }), derrape = ir(0.5, { giro: 1, mano: true }); assert.ok(derrape.debil > recto.debil * 2, `${derrape.debil} ${recto.debil}`);
+  a.golpe = 9; assert.ok(v(a, 1 / 60).fuerte > 0.8); a.golpe = 0; let f; for (let i = 0; i < 60; i++) f = v(a, 1 / 60).fuerte; assert.ok(f < 0.05);
+});
+test('M10 muestra los botones del aparato que se esta usando', () => {
+  const m = montar(crear(PS4)); assert.equal(m.e.nombre('reaparecer'), 'R'); m.e.sondear(); assert.equal(m.e.nombre('reaparecer'), '△'); assert.equal(m.e.nombre('telemetria'), 'Share'); m.tecla('keydown', 'KeyW'); assert.equal(m.e.nombre('reaparecer'), 'R'); pulsar(m.caja.g, 7); m.e.sondear(); assert.equal(m.e.nombre('gas'), 'R2');
+  for (const n of Object.values(NOMBRES)) assert.deepEqual(Object.keys(n).sort(), Object.keys(NOMBRES.teclado).sort());
+});
+test('M11 medio gatillo acelera menos y media palanca dobla menos', () => {
+  const correr = (gas, giro) => { const a = crearSimulador(suelo), c = crearConductor(a), g = crear(); pulsar(g, 7, gas); for (let i = 0; i < 180; i++) c.conducir(leerMando(g), OPCIONES, 1 / 60); const v = a.adelante; g.axes[0] = giro; let t = 0; for (let i = 0; i < 90; i++) { c.conducir(leerMando(g), OPCIONES, 1 / 60); t += a.giro / 60; } return [v, Math.abs(t)]; };
+  const [todo, medio] = [correr(1, 0), correr(0.5, 0)], [lleno, mitad] = [correr(0.6, 1), correr(0.6, 0.5)]; assert.ok(medio[0] < todo[0] * 0.85, `${medio[0]} ${todo[0]}`); assert.ok(mitad[1] < lleno[1] * 0.8 && mitad[1] > 0.1, `${mitad[1]} ${lleno[1]}`);
+});
+test('M12 un mando que el navegador no reconoce avisa y no mueve el auto', () => { const m = montar(crear('054c-0ce6-raro', '')); pulsar(m.caja.g, 7); m.e.sondear(); assert.equal(m.avisos[0][2], false); assert.equal(m.e.leer().gas, 0); assert.deepEqual(m.acciones, []); });

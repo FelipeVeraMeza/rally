@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rally</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/estilo.css">
+</head>
+<body data-estado="cargando">
+<canvas id="juego" aria-label="Juego de rally"></canvas>
+<div id="hud">
+  <div id="reloj"><strong id="tiempo">0:00.00</strong><span id="diferencia"></span><span id="mejor"></span></div>
+  <div id="nota" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path id="flecha"/></svg><b id="grado"></b><span id="lado"></span></div>
+  <canvas id="mapa" width="360" height="360" aria-hidden="true"></canvas>
+  <div id="tablero"><b id="marcha">1</b><strong id="velocidad">0</strong><span>km/h</span></div>
+</div>
+<div id="aviso" role="status"></div>
+<main id="panel">
+  <h1 id="titulo">Rally</h1>
+  <p id="texto">Cargando el circuito…</p>
+  <ol id="resultados" hidden></ol>
+  <button id="jugar" disabled>Largar</button>
+  <dl id="teclas">
+    <div><dt>↑ ↓ ← →</dt><dd>o WASD: manejar</dd></div>
+    <div><dt>Espacio</dt><dd>freno de mano, para derrapar</dd></div>
+    <div><dt>R</dt><dd>volver al camino</dd></div>
+    <div><dt>C</dt><dd>cambiar cámara</dd></div>
+    <div><dt>M</dt><dd>silenciar</dd></div>
+    <div><dt>Esc</dt><dd>pausa</dd></div>
+  </dl>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
