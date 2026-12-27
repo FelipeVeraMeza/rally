@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { crearPista, MITAD_RUTA, MUNDO, ponerEn, situar } from '../src/pista.js';
+import { crearPista, ponerEn, situar } from '../src/pista.js';
 import { crearDecorado, crearObstaculos } from '../src/decorado.js';
 import { crearSimulador } from '../src/simulador.js';
 import { crearConductor, OPCIONES } from '../src/mandos.js';
@@ -8,7 +8,7 @@ import { crearCarrera, SALIDA, TRAMOS } from '../src/carrera.js';
 import { pilotar } from '../src/piloto.js';
 import { formatoTiempo } from '../src/util.js';
 
-const pista = crearPista(), decorado = crearDecorado(pista), obstaculos = crearObstaculos([...decorado.arboles, ...decorado.rocas]);
+const pista = crearPista(), decorado = crearDecorado(pista), obstaculos = crearObstaculos([...decorado.arboles, ...decorado.rocas]), MITAD_RUTA = pista.mitad, MUNDO = pista.mundo;
 const sup = (x, z, i) => ({ ...pista.superficie(x, z, i, {}) });
 
 function correr(fps, ritmo = 1) {
@@ -40,11 +40,11 @@ test('C03 el piloto completa la vuelta con el simulador, sin chocar ni salirse',
 });
 test('C04 la vuelta casi no cambia entre 30 y 144 cuadros por segundo', () => { const a = correr(30).carrera.tiempo, b = correr(144).carrera.tiempo; console.log(`30: ${a.toFixed(2)} s, 144: ${b.toFixed(2)} s`); assert.ok(Math.abs(a - b) < 2); });
 test('C05 la huella agarra mas que el borde, y el borde mas que el pasto', () => {
-  const i = 600, en = (d) => sup(pista.x[i] - Math.cos(pista.yaw[i]) * d, pista.z[i] + Math.sin(pista.yaw[i]) * d, i), [h, b, p] = [en(0.8), en(3.3), en(8)];
+  const i = 600, en = (d) => sup(pista.x[i] - Math.cos(pista.yaw[i]) * d, pista.z[i] + Math.sin(pista.yaw[i]) * d, i), [h, b, p] = [en(1.2), en(3.3), en(8)];
   assert.ok(h.mu > b.mu && b.mu > p.mu); assert.ok(h.rodadura < b.rodadura && b.rodadura < p.rodadura);
 });
 test('C06 el camino es suave: sin escalones entre metros y con irregularidad de pocos centimetros', () => {
-  let salto = 0, rel = 0; for (let i = 0; i < pista.n; i++) { const j = pista.mod(i + 1), k = pista.mod(i + 2), h = (q) => pista.altura(pista.x[q], pista.z[q]); salto = Math.max(salto, Math.abs(h(i) - 2 * h(j) + h(k))); rel = Math.max(rel, Math.abs(sup(pista.x[i], pista.z[i], i).relieve)); }
+  let salto = 0, rel = 0; for (let i = 0; i < pista.n; i++) { const j = pista.mod(i + 1), k = pista.mod(i + 2), h = (q) => pista.altura(pista.x[q], pista.z[q]); salto = Math.max(salto, Math.abs(h(i) - 2 * h(j) + h(k))); rel = Math.max(rel, pista.baches.some((b) => Math.abs(b.i - i) < 4) ? 0 : Math.abs(sup(pista.x[i], pista.z[i], i).relieve)); }
   assert.ok(salto < 0.05, `salto ${salto}`); assert.ok(rel > 0.005 && rel < 0.04, `relieve ${rel}`);
 });
 test('C07 las lomas despegan el auto a alta velocidad', () => {
@@ -72,5 +72,5 @@ test('C13 el auto reaparece apoyado y derecho en cualquier punto del circuito', 
   const a = crearSimulador(pista), c = crearConductor(a); for (let i = 0; i < pista.n; i += 90) { ponerEn(a, pista, i); for (let k = 0; k < 30; k++) c.conducir({ gas: 0, freno: 0, giro: 0, mano: false }, OPCIONES, 1 / 60, null, true); assert.ok(a.enSuelo && a.arribaY > 0.96 && a.rapidez < 0.4, `${i}: ${a.arribaY} ${a.rapidez}`); }
 });
 test('C14 las notas coinciden con el sentido de cada curva', () => {
-  assert.ok(pista.notas.length > 10); for (const q of pista.notas) { let g = 0; for (let k = 0; k < q.largo; k++) g += pista.curvatura[pista.mod(q.indice + k)]; assert.equal(g > 0, q.derecha); assert.ok(q.grado >= 1 && q.grado <= 5); }
+  assert.ok(pista.notas.length > 10); for (const q of pista.notas.filter((n) => n.tipo === 'curva')) { let g = 0; for (let k = 0; k < q.largo; k++) g += pista.curvatura[pista.mod(q.indice + k)]; assert.equal(g > 0, q.derecha); assert.ok(q.grado >= 1 && q.grado <= 5); }
 });

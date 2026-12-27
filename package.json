@@ -1,10 +1,11 @@
 {
   "name": "rally",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node servidor.mjs --abrir",
-    "test": "node --test pruebas/simulador.test.js pruebas/juego.test.js pruebas/mando.test.js pruebas/documento.test.js"
+    "test": "node --test pruebas/simulador.test.js pruebas/auto.test.js pruebas/juego.test.js pruebas/tramos.test.js pruebas/mando.test.js pruebas/logica.test.js pruebas/calidad.test.js pruebas/documento.test.js",
+    "navegador": "node --test --test-concurrency=3 pruebas/navegador/menus.test.js pruebas/navegador/tramos.test.js pruebas/navegador/equipo.test.js && node --test pruebas/navegador/carrera.test.js"
   }
 }

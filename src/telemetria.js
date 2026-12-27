@@ -1,6 +1,9 @@
 // Panel que muestra lo que calcula el simulador. En cada rueda: el circulo es el agarre disponible
 // (crece con el peso) y el punto, la fuerza que esta haciendo. Punto en el borde = al limite.
-const COLOR = (u) => (u > 0.97 ? '#ff7a5c' : u > 0.75 ? '#ffc91f' : '#8fe388');
+import { t } from './idioma.js';
+
+let paleta = { bien: '#8fe388', medio: '#ffc91f', mal: '#ff7a5c' };
+const COLOR = (u) => (u > 0.97 ? paleta.mal : u > 0.75 ? paleta.medio : paleta.bien);
 
 export function crearTelemetria(lienzo) {
   const g = lienzo.getContext('2d'), W = lienzo.width, H = lienzo.height, LETRA = '"Bahnschrift", "Arial Narrow", sans-serif';
@@ -8,7 +11,8 @@ export function crearTelemetria(lienzo) {
   const barra = (x, y, alto, v, c, nombre) => {
     g.fillStyle = 'rgba(244,241,232,.16)'; g.fillRect(x, y, 24, alto); g.fillStyle = c; g.fillRect(x, y + alto * (1 - v), 24, alto * v); texto(nombre, x + 12, y + alto + 26, 19, 'center');
   };
-  return (auto, control) => {
+  return (auto, control, colores = paleta) => {
+    paleta = colores;
     g.clearRect(0, 0, W, H); g.fillStyle = 'rgba(21,24,28,.72)'; g.beginPath(); g.roundRect(0, 0, W, H, 14); g.fill();
     const refe = auto.ficha.masa * 9.81 / 4;
     auto.ruedas.forEach((r, i) => {
@@ -18,7 +22,7 @@ export function crearTelemetria(lienzo) {
         const k = radio / (r.mu * r.carga), px = x - r.fy * k, py = y - r.fx * k;
         g.beginPath(); g.moveTo(x, y); g.lineTo(px, py); g.stroke(); g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(px, py, 8, 0, 7); g.fill();
       }
-      texto(r.toca ? `${Math.round(r.carga / 9.81)} kg` : 'en el aire', x, y + 88, 21, 'center');
+      texto(r.toca ? `${Math.round(r.carga / 9.81)} kg` : t('en el aire'), x, y + 88, 21, 'center');
       // Recorrido de la suspension: centro = altura normal, hacia arriba = comprimida
       const bx = i % 2 ? 326 : 12, s = Math.max(-1, Math.min(1, r.sus / 0.15));
       g.fillStyle = 'rgba(244,241,232,.16)'; g.fillRect(bx, y - 52, 10, 104); g.fillStyle = Math.abs(s) > 0.8 ? '#ff7a5c' : '#f4f1e8'; g.fillRect(bx, y - s * 52, 10, s * 52 || 2);
@@ -29,6 +33,6 @@ export function crearTelemetria(lienzo) {
     const gx = Math.max(-1.2, Math.min(1.2, auto.gLat)), gy = Math.max(-1.2, Math.min(1.2, auto.gLong));
     g.fillStyle = '#ffc91f'; g.beginPath(); g.arc(cx + gx * R, cy - gy * R, 9, 0, 7); g.fill();
     texto(`${Math.hypot(auto.gLat, auto.gLong).toFixed(2)} g`, cx, 188, 24, 'center');
-    barra(356, 212, 92, control.gas, '#8fe388', 'gas'); barra(418, 212, 92, control.freno, '#ff7a5c', 'freno'); barra(480, 212, 92, auto.motor.turbo, '#7db4ff', 'turbo');
+    barra(356, 212, 92, control.gas, paleta.bien, t('gas')); barra(418, 212, 92, control.freno, paleta.mal, t('freno')); barra(480, 212, 92, auto.motor.turbo, '#7db4ff', 'turbo');
   };
 }

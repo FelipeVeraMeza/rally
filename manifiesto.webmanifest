@@ -1,0 +1,2 @@
+{ "name": "Rally", "short_name": "Rally", "description": "Simulador de rally en 3D", "lang": "es", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#15181c", "theme_color": "#15181c",
+  "icons": [{ "src": "icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

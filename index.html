@@ -2,29 +2,34 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Simulador de rally en 3D para el navegador, con teclado o mando.">
+<meta name="theme-color" content="#15181c">
 <title>Rally</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="manifest" href="manifiesto.webmanifest">
 <link rel="stylesheet" href="src/estilo.css">
 </head>
 <body data-estado="cargando">
 <canvas id="juego" aria-label="Juego de rally"></canvas>
 <div id="hud">
-  <div id="reloj"><strong id="tiempo">0:00.00</strong><span id="diferencia"></span><span id="mejor"></span></div>
-  <div id="nota" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path id="flecha"/></svg><b id="grado"></b><span id="lado"></span></div>
+  <div id="reloj"><strong id="tiempo">0:00.00</strong><span id="pena"></span><span id="diferencia"></span><span id="mejor"></span></div>
+  <div id="nota" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path id="flecha"/></svg><b id="grado"></b><span id="lado"></span><small id="metros"></small><small id="sigue"></small></div>
   <canvas id="mapa" width="360" height="360" aria-hidden="true"></canvas>
-  <div id="tablero"><div id="vueltas"><i></i></div><b id="marcha">1</b><strong id="velocidad">0</strong><span>km/h</span></div>
+  <div id="tablero"><div id="vueltas"><i></i></div><b id="marcha">1</b><strong id="velocidad">0</strong><span id="unidad">km/h</span></div>
   <canvas id="telemetria" width="516" height="372" aria-hidden="true"></canvas>
+  <canvas id="estado" width="200" height="240" aria-hidden="true"></canvas>
+  <span id="cuadros" hidden></span>
 </div>
 <div id="aviso" role="status"></div>
-<main id="panel">
-  <h1 id="titulo">Rally</h1>
-  <p id="texto">Cargando el circuito…</p>
-  <ol id="resultados" hidden></ol>
-  <button id="jugar" disabled>Largar</button>
-  <div id="ajustes"><button id="ayudas" type="button"></button><button id="cambios" type="button"></button><button id="vibracion" type="button" hidden></button></div>
-  <dl id="teclas"></dl>
-</main>
+<div id="subtitulo" aria-live="polite"></div>
+<div id="tactil" hidden></div>
+<main id="panel"></main>
+<div id="carga" role="status"><strong>Rally</strong><span id="espera">Cargando…</span></div>
+<span id="tiempoRep" aria-hidden="true"></span>
+<noscript>El juego necesita JavaScript.</noscript>
 <script src="src/arranque.js"></script>
 <script type="module" src="src/main.js"></script>
 </body>
