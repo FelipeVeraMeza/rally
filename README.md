@@ -4,8 +4,10 @@ Simulador de rally en 3D para el navegador: una vuelta de ripio contra el reloj.
 
 ## Jugar
 
-Necesita [Node.js](https://nodejs.org). Haz doble clic en `jugar.bat`, o ejecuta `npm start`.
-No hay que instalar nada más y funciona sin internet.
+**En el navegador, sin instalar nada: https://felipeverameza.github.io/rally/**
+
+Para jugarlo en tu computador sin internet necesitas [Node.js](https://nodejs.org). Haz doble clic en `jugar.bat`, o ejecuta `npm start`.
+No hay que instalar nada más. Abrir `index.html` con doble clic no sirve: el navegador bloquea el juego.
 
 | Acción | Teclado | Mando de PS5 o PS4 |
 | --- | --- | --- |
