@@ -90,10 +90,10 @@ export function crearEntrada({ manejando, accion, conexion = () => {}, ventana =
       if (!manejando() && Math.max(Math.abs(x), Math.abs(y)) > 0.6) { if (reloj() > repite) { accion(Math.abs(y) >= Math.abs(x) ? (y > 0 ? 'abajo' : 'arriba') : x > 0 ? 'derecha' : 'izquierda'); repite = reloj() + (repite ? 180 : 380); } } else repite = 0;
     },
     leer() {
-      const k = (a) => +teclas.has(a), r = { gas: Math.max(k('gas'), tactil.gas), freno: Math.max(k('freno'), tactil.freno), giro: k('der') - k('izq') || tactil.giro, mano: teclas.has('mano') || tactil.mano || false, embrague: k('embrague'), atras: teclas.has('atras') || tactil.atras };
+      const k = (a) => +teclas.has(a), r = { gas: Math.max(k('gas'), tactil.gas), freno: Math.max(k('freno'), tactil.freno), giro: k('der') - k('izq') || tactil.giro, mano: teclas.has('mano') || tactil.mano || false, embrague: k('embrague'), atras: teclas.has('atras') || tactil.atras, digital: true };
       const g = buscar(); if (!sirve(g)) return r;
       const c = ajustes(), m = g.mapping === 'standard' ? leerMando(g, c.botones, c.zona) : leerEjes(g, c.ejes[g.id]);
-      return { gas: Math.max(r.gas, m.gas), freno: Math.max(r.freno, m.freno), giro: r.giro || m.giro, mano: r.mano || m.mano, embrague: Math.max(r.embrague, m.embrague), atras: r.atras || m.atras };
+      return { gas: Math.max(r.gas, m.gas), freno: Math.max(r.freno, m.freno), giro: r.giro || m.giro, digital: !!r.giro || !m.giro, mano: r.mano || m.mano, embrague: Math.max(r.embrague, m.embrague), atras: r.atras || m.atras };
     },
     vibrar(fuerte, debil) {
       const a = buscar()?.vibrationActuator; if (!a?.playEffect) return;

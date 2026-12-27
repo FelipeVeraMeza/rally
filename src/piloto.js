@@ -20,6 +20,6 @@ export function pilotar(auto, pista, ritmo = 1) {
     giro: limitar(-orden, -1, 1),
     gas: v < limite ? limitar((limite - v) * 0.6, 0.15, 1) : 0,
     freno: v > limite + 0.7 ? limitar((v - limite) / 4, 0.1, 1) : 0,
-    mano: false,
+    mano: false, deriva: true,
   };
 }

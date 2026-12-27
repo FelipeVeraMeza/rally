@@ -5,7 +5,7 @@ Los 200 están hechos. Cada uno indica las pruebas automáticas que lo comprueba
 
 | Pruebas | Qué revisan | Cómo se corren |
 | --- | --- | --- |
-| S, A | Física, daños y ajustes del auto | `npm test` |
+| S, A, H | Física, daños, ajustes y manejo del auto | `npm test` |
 | C, T | Carrera y tramos | `npm test` |
 | M, L | Mandos, copiloto, rally, tiempos y editor | `npm test` |
 | Q, D | Seguridad, idioma, código y este documento | `npm test` |
@@ -111,18 +111,18 @@ Lo que falta comprobar o depende de otros está en [Fuera de alcance](#fuera-de-
 | Código | Requerimiento | Pruebas |
 | --- | --- | --- |
 | RF-066 | Cada ayuda se puede apagar por separado | A42 |
-| RF-067 | Con ayudas, al soltar las teclas en un derrape el auto se endereza solo | S33 |
-| RF-068 | La caja automática sube al acelerar y baja al frenar | S34 |
-| RF-069 | En automático, mantener el freno detenido pone reversa, y acelerar vuelve a primera | S35 |
-| RF-070 | En manual, la caja no cambia sola | S36 |
+| RF-067 | Con ayudas, las ruedas patinan poco, y al soltar las teclas en un derrape el auto se endereza solo | S33, H06 |
+| RF-068 | Con ayudas, una persona con teclado o mando se mantiene en el camino en los seis tramos, sin trompos | H04, H05 |
+| RF-069 | La caja automática sube al acelerar y baja al frenar; en manual no cambia sola | S34, S36 |
+| RF-070 | En automático, mantener el freno detenido pone reversa, y acelerar vuelve a primera | S35 |
 | RF-071 | La sensibilidad del volante se puede ajustar | A43 |
-| RF-072 | En la largada se puede acelerar el motor sin que el auto se mueva | S37 |
+| RF-072 | En la largada se puede acelerar el motor sin que el auto se mueva, y al partir sale derecho | S37, H01 |
 
 ### Teclado, mando y volante
 
 | Código | Requerimiento | Pruebas |
 | --- | --- | --- |
-| RF-073 | El teclado acelera, dobla y frena | N03 |
+| RF-073 | El teclado acelera, dobla y frena, y un toque corto no descontrola el auto | N03, H02, H03 |
 | RF-074 | Reconoce los mandos de PS5, PS4 y Xbox | M01 |
 | RF-075 | Los gatillos del mando aceleran y frenan de forma gradual | M02, M11 |
 | RF-076 | La palanca izquierda dobla de forma gradual y no se mueve sola | M03, M11 |
@@ -167,7 +167,7 @@ Lo que falta comprobar o depende de otros está en [Fuera de alcance](#fuera-de-
 | RF-105 | La carrera parte con cuenta regresiva y avisa largada, controles y meta | N02, L01 |
 | RF-106 | La vuelta se divide en ocho parciales | C03, N31 |
 | RF-107 | Detecta si el jugador se salta un control, y permite recuperarlo | C09 |
-| RF-108 | Volver al camino suma cinco segundos y deja el auto derecho | L14, C13, N06 |
+| RF-108 | Volver al camino suma cinco segundos y deja el auto derecho; también se puede volver manejando | L14, C13, N06, H07 |
 | RF-109 | Avisa cuando se maneja en sentido contrario | L13 |
 | RF-110 | Entrega medallas según el tiempo, y el oro de cada tramo se puede conseguir | L23, L36, N31 |
 | RF-111 | Guarda los diez mejores tiempos, y el récord solo cambia si se mejora | L25, C10, N36 |
